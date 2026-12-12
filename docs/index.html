@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luma | معاينة وتنزيل لويندوز</title>
-<meta name="description" content="جرّب واجهة بحث Luma بملفات تجريبية ونزّل نسخة ويندوز.">
+<title>Luma | معاينة وتنزيل لويندوز والماك</title>
+<meta name="description" content="جرّب واجهة بحث Luma بملفات تجريبية ونزّل نسخة ويندوز أو نسخة الماك التجريبية.">
 <link rel="canonical" href="https://iaymaan.github.io/luma/">
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <style>
@@ -57,7 +57,7 @@ html[dir=rtl] .file small{text-align:right}
 <section>
 <div class="web-release">
   <div><div class="web-title"><img src="./logo.svg" alt=""><strong>Luma</strong><span id="demo-badge">معاينة تفاعلية</span></div><div class="web-note" id="demo-note">ملفات تجريبية فقط، من غير وصول لملفات جهازك.</div></div>
-  <div class="web-actions"><a id="web-download" class="web-download" href="https://github.com/iAymaan/luma/releases/download/v0.1.0/Luma-Windows-x64.zip">نزّل لويندوز x64</a><a id="web-code" href="https://github.com/iAymaan/luma">الكود على GitHub</a></div>
+  <div class="web-actions"><a id="web-download" class="web-download" href="https://github.com/iAymaan/luma/releases/download/v0.1.0/Luma-Windows-x64.zip">نزّل لويندوز x64</a><a id="web-mac" href="https://github.com/iAymaan/luma/releases/download/v0.1.0-macos-preview.1/Luma-macOS-Universal.zip" title="macOS 13+ · Apple Silicon / Intel · Preview">نزّل للماك (تجريبي)</a><a id="web-code" href="https://github.com/iAymaan/luma">الكود على GitHub</a></div>
 </div>
 <header><button id="menu"></button><div class="lookup"><span id="lens"></span><input id="search" maxlength="240" type="search" autocomplete="off" spellcheck="false"><button class="on" id="ai"></button></div><button id="lang"></button><button id="theme"></button></header>
 <div class="bar"><h2 id="title"></h2><div class="tools"><select id="sort"></select><button id="refresh"></button></div></div>
@@ -207,8 +207,9 @@ function webLanguage(){
  $('demo-badge').textContent=t('معاينة تفاعلية','Interactive demo');
  $('demo-note').textContent=t('ملفات تجريبية فقط، من غير وصول لملفات جهازك.','Sample files only. No access to your device.');
  $('web-download').textContent=t('نزّل لويندوز x64','Download for Windows x64');
+ $('web-mac').textContent=t('نزّل للماك (تجريبي)','Download for Mac (preview)');
  $('web-code').textContent=t('الكود على GitHub','Source on GitHub');
- document.title=t('Luma | معاينة وتنزيل لويندوز','Luma | Windows preview and download');
+ document.title=t('Luma | معاينة وتنزيل لويندوز والماك','Luma | Windows and macOS download');
 }
 const fmt=n=>n.toLocaleString('en-US')
 function size(n){if(n<0)return '—';let i=Math.min(4,Math.floor(Math.log2(n||1)/10));return +(n/1024**i).toFixed(1)+' '+['B','KB','MB','GB','TB'][i]}
