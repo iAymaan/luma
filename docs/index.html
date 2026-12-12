@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma | بحث محلي في ملفات ويندوز</title>
+<meta name="description" content="Luma أداة مفتوحة المصدر للبحث في أسماء الملفات والمجلدات على ويندوز، بواجهة عربية وإنجليزية.">
+<link rel="canonical" href="https://iaymaan.github.io/luma/">
+<style>
+:root{color-scheme:light;--ink:#162a25;--muted:#4c6257;--accent:#125a44;--line:#d1e2d8;--paper:#fff;--wash:#edf7f0;font-family:system-ui,Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f8faf7;color:var(--ink);line-height:1.65}a{color:var(--accent)}:focus-visible{outline:3px solid #c47b15;outline-offset:4px}[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}.skip{position:fixed;inset-inline-start:1rem;top:1rem;transform:translateY(-200%);background:white;z-index:2;padding:8px}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line);background:#f8faf7}.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{text-decoration:none;color:var(--ink);font-size:1.2rem;font-weight:800;display:inline-flex;align-items:center;gap:8px;direction:ltr}.icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:white}.icon svg{width:19px;height:19px}.language{border:1px solid var(--line);background:white;padding:7px 12px;border-radius:8px;color:var(--accent);font:inherit;font-weight:650;cursor:pointer}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,85px);padding-block:clamp(48px,9vw,115px) 52px}.kicker{text-transform:uppercase;letter-spacing:.035em;color:var(--accent);font-weight:750;font-size:.86rem}.hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.16;letter-spacing:-.035em;margin:12px 0 16px}html[dir=rtl] h1{letter-spacing:0}.hero p,.subtle{color:var(--muted)}.hero p{max-width:54ch;font-size:1.04rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-block:22px 8px}.button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:760;background:white}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#0b4634}.secondary:hover{background:var(--wash)}
+.preview{background:#18332a;color:#eff8f2;border-radius:21px;padding:19px;box-shadow:0 16px 45px #153a2b20;min-width:0}.preview small{color:#c0d9cc}.preview h2{margin:0;font-size:1.05rem}.query{margin-top:13px;border-radius:9px;background:#244c3c;padding:10px 12px;color:white;font-weight:700}.results{margin:14px 0 0;list-style:none;padding:0}.results li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 1px;border-top:1px solid #3e6052}.results bdi{overflow-wrap:anywhere;font-size:.9rem}.results span{color:#c0d9cc;font-size:.79rem}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.features article{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}.features h2{font-size:1.1rem;margin:0 0 6px}.features p{color:var(--muted);margin:0}.use{border-block-start:1px solid var(--line);margin-top:26px;padding-block:23px 36px}.use h2{margin:0}.use li{margin-block:4px}.use code{background:var(--wash);padding:3px 5px;border-radius:4px}.note{color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.9rem}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.hero,.features{grid-template-columns:1fr}.hero{padding-block:39px 28px}.wrap{width:calc(100% - 32px)}.features{gap:8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" data-ar="انتقل للمحتوى" data-en="Skip to content">انتقل للمحتوى</a>
+<header><div class="wrap top"><a class="brand" href="./" aria-label="Luma"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>Luma</a><button class="language" id="language" type="button" lang="en">English</button></div></header>
+<main class="wrap" id="content">
+<section class="hero"><div>
+<div class="kicker" data-ar="أداة مفتوحة المصدر لويندوز" data-en="Open-source tool for Windows">أداة مفتوحة المصدر لويندوز</div>
+<h1 data-ar="دَوّر على ملفاتك بطريقتك." data-en="Find your files, your way.">دَوّر على ملفاتك بطريقتك.</h1>
+<p data-ar="ابحث في أسماء الملفات والمجلدات ومساراتها بالعربي أو بالإنجليزي. اكتب «صور امبارح» أو «ملفات PDF أكبر من 5 ميجا». البحث كله بيتم على جهازك." data-en="Search file and folder names and paths in Arabic or English. Try “photos yesterday” or “PDF over 5 MB”. The search runs entirely on your PC.">ابحث في أسماء الملفات والمجلدات ومساراتها بالعربي أو بالإنجليزي. اكتب «صور امبارح» أو «ملفات PDF أكبر من 5 ميجا». البحث كله بيتم على جهازك.</p>
+<div class="actions"><a id="download" class="button primary" href="https://github.com/iAymaan/luma/releases/download/v0.1.0/Luma-Windows-x64.zip" data-ar="نزّل لويندوز x64" data-en="Download for Windows x64">نزّل لويندوز x64</a><a class="button secondary" href="https://github.com/iAymaan/luma" data-ar="الكود على GitHub" data-en="Source on GitHub">الكود على GitHub</a></div>
+<small class="subtle" data-ar="Windows 10 أو 11 · ‎.NET Framework 4.8 · إصدار v0.1.0" data-en="Windows 10 or 11 · .NET Framework 4.8 · v0.1.0">Windows 10 أو 11 · ‎.NET Framework 4.8 · إصدار v0.1.0</small>
+</div><div class="preview"><h2 data-ar="مثال على البحث" data-en="Example search">مثال على البحث</h2><small data-ar="بيانات توضيحية، مش ملفات من جهازك" data-en="Illustrative data, not files from your device">بيانات توضيحية، مش ملفات من جهازك</small>
+<div class="query" data-ar="ملفات PDF أكبر من 5 ميجا" data-en="PDF over 5 MB">ملفات PDF أكبر من 5 ميجا</div>
+<ul class="results"><li><bdi>Portfolio.pdf</bdi><span>12 MB</span></li><li><bdi>Photo catalog.pdf</bdi><span>8.4 MB</span></li><li><bdi>Project brief.pdf</bdi><span>6.1 MB</span></li></ul></div></section>
+<section class="features">
+<article><h2 data-ar="بحث محلي" data-en="Local by design">بحث محلي</h2><p data-ar="Luma ما بيرفعش ملفاتك أو فهرسك للسحابة." data-en="Luma doesn’t upload your files or index to the cloud.">Luma ما بيرفعش ملفاتك أو فهرسك للسحابة.</p></article>
+<article><h2 data-ar="اكتب زي ما بتتكلم" data-en="Search in everyday language">اكتب زي ما بتتكلم</h2><p data-ar="فلتر النتائج بالنوع أو الحجم أو التاريخ، أو اقفل البحث الذكي وابحث بالاسم مباشرة." data-en="Filter by type, size, or date, or turn off smart search to match names literally.">فلتر النتائج بالنوع أو الحجم أو التاريخ، أو اقفل البحث الذكي وابحث بالاسم مباشرة.</p></article>
+<article><h2 data-ar="افتح مكان الملف" data-en="Jump to the file">افتح مكان الملف</h2><p data-ar="اضغط مرتين على النتيجة عشان تحدد الملف في مستكشف ويندوز." data-en="Double-click a result to reveal the file in Windows Explorer.">اضغط مرتين على النتيجة عشان تحدد الملف في مستكشف ويندوز.</p></article>
+</section>
+<section class="use"><h2 data-ar="طريقة التشغيل" data-en="How to run it">طريقة التشغيل</h2><ol><li data-ar="نزّل ملف ZIP وفك الضغط." data-en="Download and extract the ZIP.">نزّل ملف ZIP وفك الضغط.</li><li><code dir="ltr">Start.cmd</code> <span data-ar="شغّله وسيب نافذة التشغيل مفتوحة." data-en="Run it and keep the console window open.">شغّله وسيب نافذة التشغيل مفتوحة.</span></li><li data-ar="ابدأ البحث في الصفحة اللي بتفتح في متصفحك." data-en="Start searching in the page that opens in your browser.">ابدأ البحث في الصفحة اللي بتفتح في متصفحك.</li></ol><p class="note" data-ar="دي صفحة تعريف وتنزيل. البرنامج بيشتغل محليًا على ويندوز، وبيبحث في أسماء الملفات ومساراتها، مش في محتوى الملفات." data-en="This is the download page. Luma runs locally on Windows and searches file names and paths, not file contents.">دي صفحة تعريف وتنزيل. البرنامج بيشتغل محليًا على ويندوز، وبيبحث في أسماء الملفات ومساراتها، مش في محتوى الملفات.</p></section>
+</main>
+<footer><div class="wrap"><span>Luma · MIT</span><a href="https://github.com/iAymaan/luma/releases/tag/v0.1.0" data-ar="تفاصيل الإصدار" data-en="Release notes">تفاصيل الإصدار</a></div></footer>
+<script>
+const root=document.documentElement, button=document.querySelector('#language');
+button.addEventListener('click',()=>{
+ const lang=root.lang==='ar'?'en':'ar';
+ root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
+ for(const el of document.querySelectorAll('[data-ar][data-en]')) el.textContent=el.dataset[lang];
+ document.title=lang==='ar'?'Luma | بحث محلي في ملفات ويندوز':'Luma | Local file search for Windows';
+ button.textContent=lang==='ar'?'English':'العربية';button.lang=lang==='ar'?'en':'ar';
+});
+</script>
+</body>
+</html>
