@@ -1,52 +1,298 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luma | بحث محلي في ملفات ويندوز</title>
-<meta name="description" content="Luma أداة مفتوحة المصدر للبحث في أسماء الملفات والمجلدات على ويندوز، بواجهة عربية وإنجليزية.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma | معاينة وتنزيل لويندوز</title>
+<meta name="description" content="جرّب واجهة بحث Luma بملفات تجريبية ونزّل نسخة ويندوز.">
 <link rel="canonical" href="https://iaymaan.github.io/luma/">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:light;--ink:#162a25;--muted:#4c6257;--accent:#125a44;--line:#d1e2d8;--paper:#fff;--wash:#edf7f0;font-family:system-ui,Tahoma,Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#f8faf7;color:var(--ink);line-height:1.65}a{color:var(--accent)}:focus-visible{outline:3px solid #c47b15;outline-offset:4px}[hidden]{display:none!important}
-.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}.skip{position:fixed;inset-inline-start:1rem;top:1rem;transform:translateY(-200%);background:white;z-index:2;padding:8px}.skip:focus{transform:none}
-header{border-bottom:1px solid var(--line);background:#f8faf7}.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{text-decoration:none;color:var(--ink);font-size:1.2rem;font-weight:800;display:inline-flex;align-items:center;gap:8px;direction:ltr}.icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:white}.icon svg{width:19px;height:19px}.language{border:1px solid var(--line);background:white;padding:7px 12px;border-radius:8px;color:var(--accent);font:inherit;font-weight:650;cursor:pointer}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,85px);padding-block:clamp(48px,9vw,115px) 52px}.kicker{text-transform:uppercase;letter-spacing:.035em;color:var(--accent);font-weight:750;font-size:.86rem}.hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.16;letter-spacing:-.035em;margin:12px 0 16px}html[dir=rtl] h1{letter-spacing:0}.hero p,.subtle{color:var(--muted)}.hero p{max-width:54ch;font-size:1.04rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-block:22px 8px}.button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:760;background:white}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#0b4634}.secondary:hover{background:var(--wash)}
-.preview{background:#18332a;color:#eff8f2;border-radius:21px;padding:19px;box-shadow:0 16px 45px #153a2b20;min-width:0}.preview small{color:#c0d9cc}.preview h2{margin:0;font-size:1.05rem}.query{margin-top:13px;border-radius:9px;background:#244c3c;padding:10px 12px;color:white;font-weight:700}.results{margin:14px 0 0;list-style:none;padding:0}.results li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 1px;border-top:1px solid #3e6052}.results bdi{overflow-wrap:anywhere;font-size:.9rem}.results span{color:#c0d9cc;font-size:.79rem}
-.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.features article{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}.features h2{font-size:1.1rem;margin:0 0 6px}.features p{color:var(--muted);margin:0}.use{border-block-start:1px solid var(--line);margin-top:26px;padding-block:23px 36px}.use h2{margin:0}.use li{margin-block:4px}.use code{background:var(--wash);padding:3px 5px;border-radius:4px}.note{color:var(--muted);font-size:.9rem}
-footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.9rem}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:720px){.hero,.features{grid-template-columns:1fr}.hero{padding-block:39px 28px}.wrap{width:calc(100% - 32px)}.features{gap:8px}}
+*{box-sizing:border-box}body{margin:0;font:14px "Segoe UI",Arial,sans-serif;color:var(--ink);--ink:#212433;--muted:#717586;--line:#24274315;--panel:#ffffffef;--rail:#f4f6ffcc;--control:#fff;--blue:#087aff;--select:#e0edff;--over:#7483aa12;background:radial-gradient(ellipse at 90% 5%,#ffccc6,transparent 53%),linear-gradient(132deg,#80b9ff,#cebcff 47%,#ffa9be);height:100dvh;display:grid;place-items:center}
+.wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+body.dark{--ink:#f5f6ff;--muted:#acaebe;--line:#ffffff1e;--panel:#1d1f28f7;--rail:#22263be8;--control:#343642;--select:#214477;--over:#ffffff0c;--blue:#509aff;background:#212450}.dark .wall{opacity:.36}
+main{display:flex;width:min(1200px,93vw);height:min(840px,89dvh);border-radius:20px;overflow:hidden;box-shadow:0 35px 95px #18154f45,0 6px 22px #25186222,0 0 0 1px #ffffff77;backdrop-filter:blur(32px)}
+aside{width:220px;flex-shrink:0;background:var(--rail);padding:19px 14px;overflow:auto;border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
+.lights{display:flex;gap:8px;direction:ltr;margin:1px 7px 26px;align-self:flex-start}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 1px #0001}.lights i+i{background:#ffbd2e}.lights i:last-child{background:#28c840}
+.brand{font:bold 24px "Segoe UI";letter-spacing:-1px;display:flex;align-items:center;gap:10px;margin-inline-start:7px}.brand svg{width:38px;height:38px;filter:drop-shadow(0 3px 5px #543bde36)}
+h4{color:var(--muted);margin:26px 12px 7px;font-size:12px}
+button,input,select{font:inherit;color:inherit;border:0;background:none}button,select{cursor:pointer;border-radius:8px;transition:background .16s,transform .16s}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:8px}button:hover,select:hover,.row:hover{background:var(--over)}button:active{transform:scale(.96)}svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+aside button{width:100%;justify-content:flex-start;padding:9px 12px;gap:11px;margin:1px 0;font-weight:500}aside button svg{color:var(--blue)}aside button.active{background:var(--blue);color:white;box-shadow:0 2px 5px #007aff2e}aside button.active svg{color:white}
+section{background:var(--panel);flex:1;min-width:0;display:flex;flex-direction:column}
+header,footer,.bar,.tools,.lookup,.status{display:flex;align-items:center}
+header{gap:12px;padding:21px 24px 15px}
+.lookup{flex:1;background:var(--control);box-shadow:0 1px 4px #1628520d,0 0 0 1px var(--line);border-radius:13px;padding:7px 12px;gap:10px;color:var(--muted);min-width:0;transition:box-shadow .2s}
+.lookup:focus-within{box-shadow:0 0 0 3px #0084ff45,0 0 0 1px var(--blue)}
+input{flex:1;width:0;outline:none;color:var(--ink);font-size:16px;height:33px}
+#ai{font-weight:600;font-size:13px;white-space:nowrap;padding:6px 10px}#ai.on{color:#7540e3;background:#eee7ff}.dark #ai.on{color:#d6bcff;background:#573c87}
+.bar{padding:8px 25px 16px;gap:10px;justify-content:space-between;flex-wrap:wrap}h2{font-size:21px;margin:0;letter-spacing:-.5px}.tools{gap:6px;color:var(--muted);font-size:13px}select{background:var(--control);padding:6px;border:1px solid var(--line);max-width:160px}option{background:var(--control)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 14% 19% 78px;align-items:center;padding:0 23px;gap:8px}
+.head{color:var(--muted);font-size:12px;font-weight:600;border-block:1px solid var(--line);height:35px;flex-shrink:0;background:var(--over)}
+#list{flex:1;overflow:auto;scrollbar-width:thin;outline:none}.row{min-height:61px;cursor:default;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);transition:background .12s}.row.selected{background:var(--select)}.file{display:flex;align-items:center;gap:12px;min-width:0}.file>svg{width:35px;height:38px}.file div{min-width:0}.file b,.file small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}.file b{color:var(--ink);font-size:14px;font-weight:600}.file small{font-size:12px;margin-top:3px;text-align:inherit;direction:ltr}.acts{display:flex;justify-content:end}.acts button{padding:7px}.acts svg{width:16px}
+footer{min-height:42px;justify-content:space-between;gap:8px;padding:8px 24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}#speed{direction:ltr;white-space:nowrap;color:var(--blue)}.bottom{margin-top:auto;padding:22px 7px 0;font-size:12px;color:var(--muted)}.status{gap:8px;border-top:1px solid var(--line);padding:16px 2px 5px}.dot{width:8px;height:8px;border-radius:50%;background:#28c76c;box-shadow:0 0 0 3px #28c76c20}.working{background:orange;animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.4}}
+#notice{position:fixed;bottom:9%;background:#202335;color:white;padding:11px 19px;border-radius:12px;box-shadow:0 6px 20px #0002;max-width:90%}
+.empty{text-align:center;padding:12vh 16px;color:var(--muted)}.empty svg{height:48px;width:48px;color:var(--blue)}.empty button{color:var(--blue)}#menu{display:none}
+@media(max-width:900px){aside{width:180px;padding-inline:8px}.grid{grid-template-columns:minmax(0,1fr) 16% 72px;padding-inline:14px}.grid>:nth-child(3){display:none}header{padding:15px;gap:5px}.bar{padding:8px 15px}}
+@media(max-width:720px){main{width:100%;height:100dvh;border-radius:0}aside{display:none;position:absolute;inset-block:0;background:var(--control);width:215px;z-index:2;box-shadow:0 0 0 100vw #0004}aside.show{display:flex}#menu{display:flex}#ai span,.grid>:nth-child(2){display:none}.grid{grid-template-columns:minmax(0,1fr) 70px}header{padding:12px 6px}h2{font-size:17px}.lookup{gap:5px;padding:4px 7px}input{font-size:14px}footer{padding-inline:12px}}
+aside bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[dir=rtl] .grid>:nth-child(2){text-align:right}
+.file b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir=rtl] .file small{text-align:right}
+[hidden]{display:none!important}.web-release{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 23px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--rail)}.web-title{display:flex;align-items:center;gap:8px}.web-title img{width:26px;height:26px}.web-title strong{font-size:15px}.web-note{color:var(--muted);font-size:12px}.web-actions{display:flex;gap:7px;flex-wrap:wrap}.web-actions a{display:inline-flex;text-decoration:none;align-items:center;padding:6px 9px;border-radius:8px;font-weight:650;background:var(--control);color:var(--ink);border:1px solid var(--line)}.web-actions .web-download{background:var(--blue);border-color:var(--blue);color:white}.web-actions a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:720px){.web-release{padding:8px 10px;gap:6px}.web-note{font-size:11px}.web-title img{width:22px;height:22px}.web-actions a{font-size:12px}}
 </style>
-</head>
-<body>
-<a class="skip" href="#content" data-ar="انتقل للمحتوى" data-en="Skip to content">انتقل للمحتوى</a>
-<header><div class="wrap top"><a class="brand" href="./" aria-label="Luma"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>Luma</a><button class="language" id="language" type="button" lang="en">English</button></div></header>
-<main class="wrap" id="content">
-<section class="hero"><div>
-<div class="kicker" data-ar="أداة مفتوحة المصدر لويندوز" data-en="Open-source tool for Windows">أداة مفتوحة المصدر لويندوز</div>
-<h1 data-ar="دَوّر على ملفاتك بطريقتك." data-en="Find your files, your way.">دَوّر على ملفاتك بطريقتك.</h1>
-<p data-ar="ابحث في أسماء الملفات والمجلدات ومساراتها بالعربي أو بالإنجليزي. اكتب «صور امبارح» أو «ملفات PDF أكبر من 5 ميجا». البحث كله بيتم على جهازك." data-en="Search file and folder names and paths in Arabic or English. Try “photos yesterday” or “PDF over 5 MB”. The search runs entirely on your PC.">ابحث في أسماء الملفات والمجلدات ومساراتها بالعربي أو بالإنجليزي. اكتب «صور امبارح» أو «ملفات PDF أكبر من 5 ميجا». البحث كله بيتم على جهازك.</p>
-<div class="actions"><a id="download" class="button primary" href="https://github.com/iAymaan/luma/releases/download/v0.1.0/Luma-Windows-x64.zip" data-ar="نزّل لويندوز x64" data-en="Download for Windows x64">نزّل لويندوز x64</a><a class="button secondary" href="https://github.com/iAymaan/luma" data-ar="الكود على GitHub" data-en="Source on GitHub">الكود على GitHub</a></div>
-<small class="subtle" data-ar="Windows 10 أو 11 · ‎.NET Framework 4.8 · إصدار v0.1.0" data-en="Windows 10 or 11 · .NET Framework 4.8 · v0.1.0">Windows 10 أو 11 · ‎.NET Framework 4.8 · إصدار v0.1.0</small>
-</div><div class="preview"><h2 data-ar="مثال على البحث" data-en="Example search">مثال على البحث</h2><small data-ar="بيانات توضيحية، مش ملفات من جهازك" data-en="Illustrative data, not files from your device">بيانات توضيحية، مش ملفات من جهازك</small>
-<div class="query" data-ar="ملفات PDF أكبر من 5 ميجا" data-en="PDF over 5 MB">ملفات PDF أكبر من 5 ميجا</div>
-<ul class="results"><li><bdi>Portfolio.pdf</bdi><span>12 MB</span></li><li><bdi>Photo catalog.pdf</bdi><span>8.4 MB</span></li><li><bdi>Project brief.pdf</bdi><span>6.1 MB</span></li></ul></div></section>
-<section class="features">
-<article><h2 data-ar="بحث محلي" data-en="Local by design">بحث محلي</h2><p data-ar="Luma ما بيرفعش ملفاتك أو فهرسك للسحابة." data-en="Luma doesn’t upload your files or index to the cloud.">Luma ما بيرفعش ملفاتك أو فهرسك للسحابة.</p></article>
-<article><h2 data-ar="اكتب زي ما بتتكلم" data-en="Search in everyday language">اكتب زي ما بتتكلم</h2><p data-ar="فلتر النتائج بالنوع أو الحجم أو التاريخ، أو اقفل البحث الذكي وابحث بالاسم مباشرة." data-en="Filter by type, size, or date, or turn off smart search to match names literally.">فلتر النتائج بالنوع أو الحجم أو التاريخ، أو اقفل البحث الذكي وابحث بالاسم مباشرة.</p></article>
-<article><h2 data-ar="افتح مكان الملف" data-en="Jump to the file">افتح مكان الملف</h2><p data-ar="اضغط مرتين على النتيجة عشان تحدد الملف في مستكشف ويندوز." data-en="Double-click a result to reveal the file in Windows Explorer.">اضغط مرتين على النتيجة عشان تحدد الملف في مستكشف ويندوز.</p></article>
+<svg class="wall" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="a" x2=".9" y2=".55"><stop stop-color="#316efb"/><stop offset=".53" stop-color="#906aff"/><stop offset="1" stop-color="#ff93b0"/></linearGradient><linearGradient id="b" x2=".8" y2=".4"><stop stop-color="#9ddfff"/><stop offset=".46" stop-color="#576aff"/><stop offset="1" stop-color="#773ae7"/></linearGradient><linearGradient id="c" x2=".8" y2=".4"><stop stop-color="#1965ea"/><stop offset=".5" stop-color="#3648d7"/><stop offset="1" stop-color="#b083ff"/></linearGradient></defs>
+<path fill="url(#a)" d="M0 160 C380 220 400 810 930 380 S1320 210 1440 290 V1000 H0Z"/>
+<path fill="url(#b)" d="M0 350 C330 910 650 210 1080 590 Q1340 820 1440 540 V1000H0Z"/>
+<path fill="url(#c)" d="M0 820 C550 490 530 1330 1440 710 V1000 H0Z"/>
+</svg>
+<main>
+<aside id="rail">
+<div class="lights"><i></i><i></i><i></i></div>
+<div class="brand"><svg viewBox="0 0 40 40"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#42cdff"/><stop offset=".5" stop-color="#306dff"/><stop offset="1" stop-color="#913ff9"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#logo)"/><path fill="white" d="M19 5Q20 19 34 20Q20 21 19 35Q18 21 5 20Q18 19 19 5M30 5Q30 10 35 10Q30 10 30 15Q30 10 25 10Q30 10 30 5"/></svg>Luma</div>
+<h4 id="browse"></h4><nav id="cats"></nav>
+<h4 id="locations"></h4><nav id="drives"></nav>
+<div class="bottom"><div class="status"><i class="dot"></i><span id="state"></span></div><div id="indexed"></div></div>
+</aside>
+<section>
+<div class="web-release">
+  <div><div class="web-title"><img src="./logo.svg" alt=""><strong>Luma</strong><span id="demo-badge">معاينة تفاعلية</span></div><div class="web-note" id="demo-note">ملفات تجريبية فقط، من غير وصول لملفات جهازك.</div></div>
+  <div class="web-actions"><a id="web-download" class="web-download" href="https://github.com/iAymaan/luma/releases/download/v0.1.0/Luma-Windows-x64.zip">نزّل لويندوز x64</a><a id="web-code" href="https://github.com/iAymaan/luma">الكود على GitHub</a></div>
+</div>
+<header><button id="menu"></button><div class="lookup"><span id="lens"></span><input id="search" maxlength="240" type="search" autocomplete="off" spellcheck="false"><button class="on" id="ai"></button></div><button id="lang"></button><button id="theme"></button></header>
+<div class="bar"><h2 id="title"></h2><div class="tools"><select id="sort"></select><button id="refresh"></button></div></div>
+<div class="grid head" id="head"></div>
+<div id="list" tabindex="0"></div>
+<footer><span id="summary"></span><span id="speed"></span></footer>
 </section>
-<section class="use"><h2 data-ar="طريقة التشغيل" data-en="How to run it">طريقة التشغيل</h2><ol><li data-ar="نزّل ملف ZIP وفك الضغط." data-en="Download and extract the ZIP.">نزّل ملف ZIP وفك الضغط.</li><li><code dir="ltr">Start.cmd</code> <span data-ar="شغّله وسيب نافذة التشغيل مفتوحة." data-en="Run it and keep the console window open.">شغّله وسيب نافذة التشغيل مفتوحة.</span></li><li data-ar="ابدأ البحث في الصفحة اللي بتفتح في متصفحك." data-en="Start searching in the page that opens in your browser.">ابدأ البحث في الصفحة اللي بتفتح في متصفحك.</li></ol><p class="note" data-ar="دي صفحة تعريف وتنزيل. البرنامج بيشتغل محليًا على ويندوز، وبيبحث في أسماء الملفات ومساراتها، مش في محتوى الملفات." data-en="This is the download page. Luma runs locally on Windows and searches file names and paths, not file contents.">دي صفحة تعريف وتنزيل. البرنامج بيشتغل محليًا على ويندوز، وبيبحث في أسماء الملفات ومساراتها، مش في محتوى الملفات.</p></section>
 </main>
-<footer><div class="wrap"><span>Luma · MIT</span><a href="https://github.com/iAymaan/luma/releases/tag/v0.1.0" data-ar="تفاصيل الإصدار" data-en="Release notes">تفاصيل الإصدار</a></div></footer>
+<div id="notice" hidden></div>
 <script>
-const root=document.documentElement, button=document.querySelector('#language');
-button.addEventListener('click',()=>{
- const lang=root.lang==='ar'?'en':'ar';
- root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
- for(const el of document.querySelectorAll('[data-ar][data-en]')) el.textContent=el.dataset[lang];
- document.title=lang==='ar'?'Luma | بحث محلي في ملفات ويندوز':'Luma | Local file search for Windows';
- button.textContent=lang==='ar'?'English':'العربية';button.lang=lang==='ar'?'en':'ar';
+'use strict'
+const $=id=>document.getElementById(id), paths={
+all:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+image:'M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M16 8a1 1 0 1 0 .1 0',
+doc:'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h6',
+video:'M3 5h13v14H3z M16 10l6-4v12l-6-4',
+audio:'M9 17V5l12-3v13 M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0 M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
+folder:'M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z M2 10h20',
+zip:'M3 3h18v5H3z M5 8v13h14V8 M10 12h4',
+drive:'M3 14l3-10h12l3 10v6H3z M3 14h18 M7 17h.1 M11 17h.1',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ai:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3 M19 2v6 M16 5h6',
+moon:'M20 15A9 9 0 0 1 9 3 9.5 9.5 0 1 0 20 15Z',
+sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2 M12 21v2 M1 12h2 M21 12h2 M4 4l2 2 M18 18l2 2 M4 20l2-2 M18 6l2-2',
+copy:'M8 8h12v13H8z M15 5V3H3v13h2',
+refresh:'M20 10A8 8 0 1 0 19 17 M20 4v6h-6',
+menu:'M3 5h18 M3 12h18 M3 19h18'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+const groups={
+all:['كل الملفات','All files',''],folder:['المجلدات','Folders','folder'],
+doc:['المستندات','Documents','pdf,txt,md,doc,docx,xls,xlsx,ppt,pptx,odt,rtf,csv'],
+image:['الصور','Images','jpg,jpeg,png,webp,bmp,gif,tif,tiff,svg,heic,avif,raw,psd'],
+video:['الفيديو','Videos','mp4,mov,mkv,avi,webm,m4v,wmv'],
+audio:['الصوتيات','Audio','mp3,wav,flac,aac,ogg,m4a,wma'],
+zip:['ملفات مضغوطة','Archives','zip,7z,rar,gz,tar,bz2']}
+let en=false,category='all',drive='',smart=true,roots=[],seq=0,limit=100,selected=-1,rows=[],version=-1,busy=false,clock,toast
+const t=(a,b)=>en?b:a,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function label(id,k,a,b){let el=$(id);el.innerHTML=icon(k);el.title=t(a,b);el.setAttribute('aria-label',el.title)}
+function draw(){
+ document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'ar'
+ $('lang').textContent=t('EN','عربي')
+ $('search').placeholder=t('ابحث بالاسم أو اوصف الملف…','Search by name or describe a file…')
+ $('lens').innerHTML=icon('search')
+ label('theme',document.body.classList.contains('dark')?'sun':'moon','تغيير المظهر','Switch theme')
+ label('menu','menu','القائمة','Menu')
+ label('refresh','refresh','إعادة بناء الفهرس','Rebuild index')
+ label('ai','ai','فهم طلبات البحث محليًا. أوقفه للبحث الحرفي','Local query interpretation. Turn off for literal search')
+ $('ai').innerHTML+='<span>'+t('بحث ذكي','Smart')+'</span>'
+ $('ai').classList.toggle('on',smart);$('ai').setAttribute('aria-pressed',smart)
+ $('browse').textContent=t('تصفّح','Library');$('locations').textContent=t('الأقراص','Locations')
+ $('head').innerHTML=t(['الاسم والمسار','الحجم','تاريخ التعديل',''],['Name and path','Size','Modified','']).map(x=>'<span>'+x+'</span>').join('')
+ const sort=$('sort').value
+ $('sort').innerHTML=['','date','size'].map((k,i)=>'<option value="'+k+'">'+t(['الأكثر صلة','الأحدث','الأكبر حجمًا'],['Best match','Newest','Largest'])[i]+'</option>').join('')
+ $('sort').value=sort
+ $('cats').innerHTML=Object.keys(groups).map(k=>'<button data-cat="'+k+'" class="'+(category===k?'active':'')+'">'+icon(k)+groups[k][+en]+'</button>').join('')
+ $('drives').innerHTML=roots.map((x,i)=>'<button data-i="'+i+'" class="'+(drive===x?'active':'')+'">'+icon('drive')+'<bdi dir="ltr">'+esc(x)+'</bdi></button>').join('')
+ $('title').textContent=groups[category][+en]
+}
+// Nearest-neighbour classifier over character n-grams. No network or model download.
+const examples={
+ image:'صورة صور تصوير فوتوغرافيا خلفيات سكرينشوت لقطات photos photo images image pictures screenshots snapshots wallpaper',
+ video:'فيديو فيديوهات فيديوهاتي افلام فيلم مقاطع videos video movies movie clips footage',
+ audio:'صوتيات صوت اغاني اغنية موسيقى موسيقي تسجيلات audio music songs song recordings',
+ doc:'مستندات مستند وثائق وثيقة تقارير documents document docs',
+ folder:'مجلدات مجلد فولدر فولدرات folders folder directories',
+ zip:'مضغوطة مضغوط ارشيف archives archive compressed',
+ pdf:'بي_دي_اف pdf', 'doc,docx':'وورد ورد word', 'xls,xlsx,csv':'اكسل جداول excel spreadsheets',
+ 'ppt,pptx':'عرض عروض بوربوينت powerpoint presentations'}
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/^ال(?=.{3})/,'')
+function features(s){
+ const set=new Set()
+ for(let n of [2,3])for(let i=0;i<=s.length-n;i++)set.add(s.slice(i,i+n))
+ return set
+}
+const model=Object.entries(examples).flatMap(([key,words])=>words.split(' ').map(w=>[key,norm(w),features(norm(w))]))
+function predict(w){
+ let x=norm(w),a=features(x),best=.67,out=''
+ for(let [key,y,b] of model){
+  if(y===x)return key
+  if(x.length<5||y.length<5)continue
+  let overlap=0
+  for(let f of a)if(b.has(f))overlap++
+  let sim=overlap/Math.sqrt(a.size*b.size)
+  if(sim>best){best=sim;out=key}
+ }
+ return out
+}
+function parse(){
+ let q=$('search').value.trim(),ext=groups[category][2],since=0,until=0,min=0,hints=[]
+ if(smart&&q){
+  const date=new Date();date.setHours(0,0,0,0)
+  q=q.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/بي دي [اإ]ف/g,'بي_دي_اف')
+  q=q.replace(/(?:[اأ]كبر من|فوق|over|larger than|>)\s*(\d+(?:\.\d+)?)\s*(gb|mb|kb|جيجا|ميجا|كيلو)(?:بايت)?/i,(_,n,u)=>{
+    min=Math.floor(n*1024**(/gb|جيجا/i.test(u)?3:/mb|ميجا/i.test(u)?2:1));hints.push('> '+n+' '+u);return ' '})
+  q=q.replace(/(^|\s)(امبارح|[اأ]مس|مبارح|yesterday|النهارده|النهاردة|اليوم|today|last week|هذا الأسبوع|آخر أسبوع|اخر اسبوع|آخر شهر|اخر شهر|last month|this year|السنة دي)(?=\s|$)/i,(_,space,x)=>{
+    if(/امبارح|مبارح|[اأ]مس|yesterday/i.test(x)){until=+date;date.setDate(date.getDate()-1)}
+    else if(/week|[أا]سبوع/i.test(x))date.setDate(date.getDate()-7)
+    else if(/month|شهر/i.test(x))date.setDate(date.getDate()-30)
+    else if(/year|السنة/i.test(x))date.setMonth(0,1)
+    since=+date;hints.push(x);return ' '})
+  let words=q.trim().split(/\s+/),kind=''
+  let rest=words.filter(w=>{
+    let k=predict(w) || (/^(jpg|jpeg|png|gif|svg|webp|mp4|mp3|wav|mkv|mov|zip|rar|xlsx|docx|pptx|txt|csv)$/i.test(w)?w.toLowerCase():'')
+    if(!k || (kind&&kind!=='doc'))return true
+    kind=k;return false
+  })
+  if(kind){
+   const types=groups[kind]?.[2]||kind
+   if(ext&&ext!==types&&!types.split(',').some(v=>ext.split(',').includes(v)))return {q:$('search').value.trim(),ext,drive,sort:$('sort').value,limit,hints:[]}
+   ext=types;hints.unshift(groups[kind]?.[+en]||kind.toUpperCase())
+  }
+  if(hints.length)rest=rest.filter(w=>!/^(اعرض|هات|لي|كل|ملفات|ملف|بتاعة|بتاع|من|في|بتاريخ|اللي|عاوز|عايز|دور|على|show|me|find|all|my|files?|from|modified|the|in|of)$/i.test(w))
+  q=rest.join(' ')
+ }
+ return {q,ext,drive,since,until,min,sort:$('sort').value,limit,hints}
+}
+// Public demo data. No filesystem, backend API, or telemetry.
+const demoFiles=[
+ ['Portfolio.pdf','Luma Demo/Projects/',12.0,0],
+ ['Photo catalog.pdf','Luma Demo/Photos/',8.4,1],
+ ['Project brief.pdf','Luma Demo/Projects/',6.1,3],
+ ['Morning.jpg','Luma Demo/Photos/',4.2,1],
+ ['Evening.png','Luma Demo/Photos/',2.8,1],
+ ['Budget.xlsx','Luma Demo/Documents/',0.34,2],
+ ['Workshop.mp4','Luma Demo/Video/',48.0,5],
+ ['Interview.wav','Luma Demo/Audio/',13.0,7],
+ ['Archive.zip','Luma Demo/Projects/',25.0,15],
+].map(([name,dir,mb,days])=>{
+ const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()-days);
+ return {name,dir,size:Math.round(mb*1024*1024),time:+date};
 });
+const sampleStatus={roots:[],scanning:false,overflow:false,count:demoFiles.length,skipped:0,version:1};
+async function api(q){
+ if(q.action==='status')return sampleStatus;
+ if(q.action==='reveal'){notify(t('ملف تجريبي فقط. نزّل Luma للبحث على جهازك.','Sample file. Download Luma to search your own files.'));return {};}
+ if(q.action==='refresh')return {};
+ const terms=String(q.q||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const exts=String(q.ext||'').toLowerCase().split(',').filter(Boolean);
+ const out=demoFiles.filter(f=>terms.every(x=>(f.name+' '+f.dir).toLowerCase().includes(x))
+   && (!exts.length||exts.includes(f.name.split('.').pop().toLowerCase()))
+   && (!q.since||f.time>=q.since) && (!q.until||f.time<q.until) && (!q.min||f.size>=q.min));
+ if(q.sort==='size')out.sort((x,y)=>y.size-x.size);
+ else if(q.sort==='date'||q.sort==='time')out.sort((x,y)=>y.time-x.time);
+ return {status:sampleStatus,rows:out.slice(0,q.limit||100),total:out.length,ms:0};
+}
+function webLanguage(){
+ $('demo-badge').textContent=t('معاينة تفاعلية','Interactive demo');
+ $('demo-note').textContent=t('ملفات تجريبية فقط، من غير وصول لملفات جهازك.','Sample files only. No access to your device.');
+ $('web-download').textContent=t('نزّل لويندوز x64','Download for Windows x64');
+ $('web-code').textContent=t('الكود على GitHub','Source on GitHub');
+ document.title=t('Luma | معاينة وتنزيل لويندوز','Luma | Windows preview and download');
+}
+const fmt=n=>n.toLocaleString('en-US')
+function size(n){if(n<0)return '—';let i=Math.min(4,Math.floor(Math.log2(n||1)/10));return +(n/1024**i).toFixed(1)+' '+['B','KB','MB','GB','TB'][i]}
+function badge(r){
+ if(r.size<0)return '<svg viewBox="0 0 40 40"><path fill="#1998ec" d="M2 9q0-3 3-3h10l5 4h15q3 0 3 3v18H2z"/><rect x="3" y="12" width="34" height="17" rx="3" fill="#e2f4ff"/><rect x="1" y="14" width="38" height="20" rx="4" fill="#6acbff"/><path fill="#42aff7" d="M1 23q16 8 38-2v9q0 4-4 4H5q-4 0-4-4z"/></svg>'
+ let x=r.name.includes('.')?r.name.split('.').pop().toLowerCase():''
+ let k=Object.keys(groups).find(k=>x&&groups[k][2].split(',').includes(x))
+ let c=({pdf:'#ef4b50',xlsx:'#1ca775',xls:'#1ca775',pptx:'#ed7743'})[x]||({image:'#0ab691',audio:'#f14b89',video:'#9358ea',doc:'#3185f7',zip:'#eb9b24'})[k]||'#7889a4'
+ return '<svg viewBox="0 0 36 40"><path fill="'+c+'" fill-opacity=".15" stroke="'+c+'" stroke-opacity=".5" d="M5 5Q5 2 8 2H22L31 11V35Q31 38 28 38H8Q5 38 5 35Z"/><path fill="'+c+'" opacity=".6" d="M22 2v7q0 2 2 2h7z"/><rect y="19" x="1" width="31" height="14" rx="3" fill="'+c+'"/><text x="16.5" y="29" fill="white" text-anchor="middle" font-size="9" font-weight="bold">'+esc((x||'file').slice(0,4).toUpperCase())+'</text></svg>'
+}
+function status(s){
+ if(String(roots)!==String(s.roots)){roots=s.roots;draw()}
+ $('state').textContent=t('بيانات تجريبية','Demo data')
+ $('indexed').textContent=fmt(s.count)+t(' عنصر',' items')+(s.skipped?' · '+fmt(s.skipped)+t(' متخطى',' skipped'):'')
+ document.querySelector('.dot').classList.toggle('working',s.scanning||!!s.overflow)
+ $('refresh').disabled=s.scanning
+}
+function notify(x){$('notice').textContent=x;$('notice').hidden=false;clearTimeout(toast);toast=setTimeout(()=>$('notice').hidden=true,2400)}
+async function run(more=false){
+ let id=++seq
+ if(!more)limit=100
+ let q=parse()
+ try{
+  const r=await api(q)
+  if(id!==seq)return
+  status(r.status);version=r.status.version;busy=r.status.scanning
+  rows=r.rows;selected=-1
+  const df=new Intl.DateTimeFormat(en?'en-GB':'ar-EG-u-nu-latn',{month:'short',day:'numeric',year:'numeric'})
+  let copy=t('نسخ المسار','Copy path'),open=t('إظهار في المجلد','Show in Explorer')
+  let html=rows.map((x,i)=>'<div class="row grid" data-row="'+i+'"><div class="file">'+badge(x)+'<div title="'+esc(x.dir+x.name)+'"><b><bdi>'+esc(x.name)+'</bdi></b><small>'+esc(x.dir)+'</small></div></div><span dir="ltr">'+size(x.size)+'</span><span>'+df.format(x.time)+'</span><div class="acts"><button data-copy title="'+copy+'" aria-label="'+copy+'">'+icon('copy')+'</button><button data-show title="'+open+'" aria-label="'+open+'">'+icon('folder')+'</button></div></div>').join('')
+  if(!rows.length)html='<div class="empty">'+icon('search')+'<h3>'+t('مفيش نتائج حتى الآن','No results yet')+'</h3><button id="reset">'+t('عرض كل الملفات','Show all files')+'</button></div>'
+  if(r.total>limit&&limit<2000)html+='<button id="more">'+t('عرض المزيد','Load more')+'</button>'
+  $('list').innerHTML=html
+  if(!more)$('list').scrollTop=0
+  $('summary').textContent=(r.total>limit?fmt(limit)+t(' من ',' of '):'')+fmt(r.total)+t(' نتيجة',' results')+(q.hints.length?'   •   '+q.hints.join(' · '):'')
+  $('speed').textContent=t('معاينة','Demo')
+ }catch{if(id===seq)$('summary').textContent=t('تعذر الاتصال. شغّل Luma من جديد.','Connection lost. Restart Luma.')}
+}
+function select(i){
+ if(!rows[i])return
+ document.querySelector('.selected')?.classList.remove('selected')
+ selected=i;let el=$('list').children[i];el.classList.add('selected');el.scrollIntoView({block:'nearest'})
+}
+async function action(i,copy){
+ let x=rows[i];if(!x)return
+ let path=x.dir+x.name
+ try{if(copy){await navigator.clipboard.writeText(path);notify(t('تم نسخ المسار','Path copied'))}
+ else await api({action:'reveal',path})}catch{notify(t('تعذّر تنفيذ الطلب','Action failed'))}
+}
+$('list').onclick=e=>{
+ if(e.target.id==='reset'){drive='';category='all';$('search').value='';draw();run();return}
+ if(e.target.id==='more'){limit+=100;run(true);return}
+ let el=e.target.closest('.row');if(!el)return
+ let i=+el.dataset.row;select(i)
+ if(e.target.closest('button'))action(i,!!e.target.closest('[data-copy]'))
+}
+$('list').ondblclick=e=>{if(!e.target.closest('button')&&e.target.closest('.row'))action(selected,false)}
+$('search').oninput=()=>{seq++;clearTimeout(clock);clock=setTimeout(()=>run(),65)}
+$('sort').onchange=()=>run()
+$('rail').onclick=e=>{
+ let el=e.target.closest('button');if(!el)return
+ if(el.dataset.cat)category=el.dataset.cat
+ else drive=drive===roots[el.dataset.i]?'':roots[el.dataset.i]
+ $('rail').classList.remove('show');draw();run()
+}
+$('menu').onclick=()=>$('rail').classList.add('show')
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('aside'))$('rail').classList.remove('show')})
+$('lang').onclick=()=>{en=!en;draw();webLanguage();run()}
+$('theme').onclick=()=>{document.body.classList.toggle('dark');draw()}
+$('ai').onclick=()=>{smart=!smart;draw();run()}
+$('refresh').onclick=async()=>{await api({action:'refresh'});run()}
+document.onkeydown=e=>{
+ if(e.key==='Escape'){$('search').value='';run()}
+ if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').select()}
+ if(e.target.matches('select,button'))return
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(Math.max(0,selected+(e.key==='ArrowDown'?1:-1)))}
+ if(e.key==='Enter')action(Math.max(0,selected),false)
+}
+draw();webLanguage();run()
+setInterval(async()=>{
+ if(document.hidden)return
+ try{let s=await api({action:'status'});status(s)
+ if((busy||s.version!==version||s.scanning)&&selected<0&&$('list').scrollTop===0&&limit===100)run()
+ }catch{$('state').textContent=t('غير متصل','Offline')}
+},2500)
 </script>
-</body>
 </html>
